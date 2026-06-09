@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gordef — Ücretsiz E-Ticaret, SEO ve Sosyal Medya Araçları</title>
+  <meta name="description" content="Türkiye'nin ücretsiz e-ticaret araçları. WhatsApp link oluşturucu, QR kod, barkod, Instagram biyografi, SEO analiz, UTM oluşturucu ve daha fazlası." />
+  <meta property="og:title" content="Gordef — Ücretsiz E-Ticaret & SEO Araçları" />
+  <meta property="og:description" content="Shopify mağazanız ve sosyal medya için 40+ ücretsiz araç. Kayıt yok, kurulum yok." />
+  <meta property="og:url" content="https://gordef.com" />
+  <link rel="canonical" href="https://gordef.com" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0a0a0a;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 32px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      position: sticky;
+      top: 0;
+      background: rgba(10,10,10,0.9);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+    .logo {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: #ed8b35; }
+    .nav-cta {
+      background: #ed8b35;
+      color: #000;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 10px;
+      transition: opacity .2s;
+    }
+    .nav-cta:hover { opacity: .85; }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 72px 24px 56px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(237,139,53,.1);
+      color: #ed8b35;
+      border: 1px solid rgba(237,139,53,.25);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 99px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .hero h1 em { color: #ed8b35; font-style: normal; }
+    .hero p {
+      color: rgba(255,255,255,.5);
+      font-size: 16px;
+      max-width: 520px;
+      margin: 0 auto 28px;
+    }
+    .hero-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ed8b35;
+      color: #000;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 12px 28px;
+      border-radius: 12px;
+      transition: transform .2s, opacity .2s;
+    }
+    .hero-link:hover { transform: translateY(-2px); opacity: .9; }
+
+    /* SECTIONS */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px 64px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .section-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 99px;
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.45);
+    }
+    .section-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(255,255,255,.06);
+      color: rgba(255,255,255,.35);
+    }
+
+    /* GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    /* CARD */
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 20px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.07);
+      transition: border-color .2s, transform .25s, background .2s;
+      cursor: pointer;
+    }
+    .card:hover {
+      border-color: rgba(237,139,53,.35);
+      background: rgba(237,139,53,.04);
+      transform: translateY(-2px);
+    }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(237,139,53,.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .badge-new {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: rgba(237,139,53,.15);
+      color: #ed8b35;
+      border: 1px solid rgba(237,139,53,.25);
+      align-self: flex-start;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+    }
+    .card-desc {
+      font-size: 12px;
+      color: rgba(255,255,255,.45);
+      line-height: 1.55;
+      flex: 1;
+    }
+    .card-arrow {
+      font-size: 11px;
+      font-weight: 700;
+      color: #ed8b35;
+      opacity: 0;
+      transition: opacity .2s;
+    }
+    .card:hover .card-arrow { opacity: 1; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid rgba(255,255,255,.07);
+      text-align: center;
+      padding: 40px 24px;
+    }
+    footer p { color: rgba(255,255,255,.3); font-size: 13px; }
+    footer a { color: #ed8b35; font-weight: 700; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 600px) {
+      nav { padding: 14px 18px; }
+      .hero { padding: 48px 18px 40px; }
+      .section { padding-bottom: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="https://gordef.com" class="logo">Gordef<span>.</span></a>
+  <a href="https://gordef.com" class="nav-cta">Siteye Git →</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">40+ Ücretsiz Araç</div>
+  <h1>E-Ticaret, SEO ve<br/><em>Sosyal Medya</em> Araçları</h1>
+  <p>Shopify mağazanız, sosyal medya hesaplarınız ve SEO çalışmalarınız için ihtiyaç duyduğunuz her şey — tarayıcıda, ücretsiz, kayıt yok.</p>
+  <a href="https://gordef.com" class="hero-link">gordef.com'u Ziyaret Et ↗</a>
+</div>
+
+<!-- E-TİCARET ARAÇLARI -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-dot" style="background:#ed8b35;"></div>
+    <span class="section-title">E-Ticaret & Genel Araçlar</span>
+    <span class="section-count">26 araç</span>
+  </div>
+  <div class="grid">
+
+    <a href="https://gordef.com/araclar/whatsapp-link-olusturucu" class="card">
+      <div class="card-top"><div class="card-icon">💬</div><span class="badge-new">YENİ</span></div>
+      <div class="card-title">WhatsApp Link Oluşturucu</div>
+      <div class="card-desc">Hazır mesaj şablonu ve çalışma saati notu ekleyerek wa.me linki oluştur.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/araclar/urun-rozeti-tasarim-editoru" class="card">
+      <div class="card-top"><div class="card-icon">✨</div></div>
+      <div class="card-title">Ürün Rozeti Editörü</div>
+      <div class="card-desc">Ürün görselinize güven rozetleri, kenarlık ve etiketler ekleyerek satışa hazır görsel oluşturun.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/araclar/ucretsiz-gorsel-sikistirici-arac" class="card">
+      <div class="card-top"><div class="card-icon">🗜️</div></div>
+      <div class="card-title">Görsel Sıkıştırıcı</div>
+      <div class="card-desc">PNG, JPG ve WebP görsellerini tarayıcıda sıkıştır. Dosya boyutunu küçült, kaliteyi koru.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/araclar/urun-fotografi-arka-plan-silici" class="card">
+      <div class="card-top"><div class="card-icon">🖼️</div></div>
+      <div class="card-title">Ürün Fotoğrafı Arka Plan Silici</div>
+      <div class="card-desc">Ürün fotoğraflarından arka planı kaldır, şeffaf PNG indir. Tamamen tarayıcıda çalışır.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/araclar/meta-piksel-test-ve-dogrulama-araci" class="card">
+      <div class="card-top"><div class="card-icon">🔍</div></div>
+      <div class="card-title">Meta Piksel Test & Doğrulama</div>
+      <div class="card-desc">Herhangi bir sitenin Meta Piksel kurulu olup olmadığını saniyeler içinde kontrol et.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/araclar/utm-link-parametresi-olusturucu" class="card">
+      <div class="card-top"><div class="card-icon">🔗</div></div>
+      <div class="card-title">UTM Link Parametresi Oluşturucu</div>
+      <div class="card-desc">Reklam ve kampanya linkleriniz için UTM parametreli URL oluşturun.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/araclar/shopify-tema-bulucu" class="card">
+      <div class="card-top"><div class="card-icon">🔎</div></div>
+      <div class="card-title">Shopify Tema Bulucu</div>
+      <div class="card-desc">Herhangi bir mağazanın Shopify kullanıp kullanmadığını ve temasını bulun.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/araclar/shopify-uygulama-bulucu" class="card">
+      <div class="card-top"><div class="card-icon">📡</div></div>
+      <div class="card-title">Shopify Uygulama Bulucu</div>
+      <div class="card-desc">Rakiplerinizin mağazasındaki gizli uygulamaları keşfedin.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/araclar/odeme-guven-rozeti-olusturucu" class="card">
+      <div class="card-top"><div class="card-icon">💳</div></div>
+      <div class="card-title">Ödeme Güven Rozeti Oluşturucu</div>
+      <div class="card-desc">Shopify mağazanız için ödeme yöntemi bandı oluşturun.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/araclar/ucretsiz-online-fatura-olusturucu" class="card">
+      <div class="card-top"><div class="card-icon">📄</div></div>
+      <div class="card-title">Ücretsiz Online Fatura Oluşturucu</div>
+      <div class="card-desc">Profesyonel fatura oluşturun, canlı önizleme ve PDF çıktısı alın.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/araclar/ucretsiz-sozlesme-olusturucu" class="card">
+      <div class="card-top"><div class="card-icon">⚖️</div></div>
+      <div class="card-title">Sözleşme & Politika Oluşturucu</div>
+      <div class="card-desc">Mesafeli Satış, İade ve Gizlilik Sözleşmelerini otomatik üretin.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/araclar/ucretsiz-metin-buyuk-kucuk-harf-donusturucu" class="card">
+      <div class="card-top"><div class="card-icon">Aa</div></div>
+      <div class="card-title">Büyük Küçük Harf Dönüştürücü</div>
+      <div class="card-desc">Metinlerinizi büyük/küçük harf formatlarına saniyeler içinde dönüştürün.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/araclar/ucretsiz-kelime-ve-karakter-sayici-araci" class="card">
+      <div class="card-top"><div class="card-icon">#</div></div>
+      <div class="card-title">Kelime ve Karakter Sayacı</div>
+      <div class="card-desc">Kelime, karakter, cümle ve okuma süresini anında hesaplayın.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/araclar/ucretsiz-qr-kod-olusturucu-araci" class="card">
+      <div class="card-top"><div class="card-icon">⬛</div></div>
+      <div class="card-title">QR Kod Oluşturucu</div>
+      <div class="card-desc">Logolu ve renkli QR kodlar oluşturun, yüksek kaliteli PNG indirin.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/araclar/ucretsiz-barkod-olusturucu-araci" class="card">
+      <div class="card-top"><div class="card-icon">|||</div></div>
+      <div class="card-title">Barkod Oluşturucu</div>
+      <div class="card-desc">EAN13, CODE128 ve UPC formatlarında barkodlar oluşturun.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/araclar/ucretsiz-favicon-olusturucu-araci" class="card">
+      <div class="card-top"><div class="card-icon">🌐</div></div>
+      <div class="card-title">Favicon Oluşturucu</div>
+      <div class="card-desc">Kendi logonuzu yükleyerek web siteniz için tüm favicon paketini (ICO, PNG) anında oluşturun.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/araclar/dropshipping-kar-hesaplayici-araci" class="card">
+      <div class="card-top"><div class="card-icon">🧮</div><span class="badge-new">YENİ</span></div>
+      <div class="card-title">Dropshipping Kâr Hesaplayıcı</div>
+      <div class="card-desc">Ürün maliyeti, kargo ve platform komisyonunu girerek net kârınızı ve ROI'nizi hesaplayın.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/araclar/shopify-funnel-satis-simulatoru" class="card">
+      <div class="card-top"><div class="card-icon">📈</div><span class="badge-new">YENİ</span></div>
+      <div class="card-title">Shopify Funnel Satış Simülatörü</div>
+      <div class="card-desc">Ziyaretçi, dönüşüm oranı ve reklam harcamanı gir — aylık gelir ve net kârı canlı simüle et.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/araclar/shopify-plan-karsilastirma-ve-maliyet-hesaplayici" class="card">
+      <div class="card-top"><div class="card-icon">📊</div><span class="badge-new">YENİ</span></div>
+      <div class="card-title">Shopify Plan Karşılaştırıcı</div>
+      <div class="card-desc">Aylık cirona göre en uygun Shopify planını bul. Basic, Shopify ve Advanced karşılaştırması.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/araclar/kdv-hesaplama-ve-fiyat-analizi-araci" class="card">
+      <div class="card-top"><div class="card-icon">🧾</div><span class="badge-new">YENİ</span></div>
+      <div class="card-title">KDV Hesaplayıcı</div>
+      <div class="card-desc">KDV dahil veya hariç fiyatı anında hesapla. %1, %10, %20 oranları ve çoklu kalem desteği.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/araclar/ucretsiz-roas-meta-reklam-getirisi-hesaplayici" class="card">
+      <div class="card-top"><div class="card-icon">📣</div><span class="badge-new">YENİ</span></div>
+      <div class="card-title">ROAS Hesaplayıcı</div>
+      <div class="card-desc">Reklam harcaması ve satış gelirinizi girerek ROAS değerinizi ve başa baş noktanızı hesaplayın.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/araclar/taranabilir-gorsel-barkod-olusturucu" class="card">
+      <div class="card-top"><div class="card-icon">❤️</div><span class="badge-new">YENİ</span></div>
+      <div class="card-title">Taranabilir Görsel Barkod</div>
+      <div class="card-desc">Kalp, yıldız, araba gibi şekillerde gerçekten taranabilir barkodlar oluştur.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/araclar/sekilli-barkod-olusturucu" class="card">
+      <div class="card-top"><div class="card-icon">⭐</div><span class="badge-new">YENİ</span></div>
+      <div class="card-title">Şekilli Barkod Oluşturucu</div>
+      <div class="card-desc">Barkod veya QR kodunu kalp, yıldız, kargo kutusu şekline dönüştür. Şeffaf PNG indir.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/araclar/ozel-svg-barkod-olusturucu" class="card">
+      <div class="card-top"><div class="card-icon">✏️</div><span class="badge-new">YENİ</span></div>
+      <div class="card-title">Özel SVG Barkod Oluşturucu</div>
+      <div class="card-desc">Kendi SVG dosyanızı yükleyerek sınırsız şekilde taranabilir barkodlar oluşturun.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/ucretsiz-seo-araclari/json-ld-schema-olusturucu-ve-arama-sonucu-simulasyonu" class="card">
+      <div class="card-top"><div class="card-icon">🏷️</div><span class="badge-new">YENİ</span></div>
+      <div class="card-title">JSON-LD Schema Oluşturucu</div>
+      <div class="card-desc">Google uyumlu ürün, SSS, yerel işletme şemalarını oluşturun, canlı SERP önizlemesini görün.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+  </div>
+</section>
+
+<!-- SOSYAL MEDYA ARAÇLARI -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-dot" style="background:#ec4899;"></div>
+    <span class="section-title">Sosyal Medya Araçları</span>
+    <span class="section-count">8 araç</span>
+  </div>
+  <div class="grid">
+
+    <a href="https://gordef.com/ucretsiz-sosyal-medya-araclari/instagram-biyografi-olusturucu" class="card">
+      <div class="card-top"><div class="card-icon">📝</div><span class="badge-new">YENİ</span></div>
+      <div class="card-title">Instagram Biyografi Oluşturucu</div>
+      <div class="card-desc">Kategori ve ton seçimiyle 3 farklı Instagram biyografi taslağı üret. Canlı profil önizlemesi.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/ucretsiz-sosyal-medya-araclari/instagram-grid-bolucu-ve-profil-simulasyonu" class="card">
+      <div class="card-top"><div class="card-icon">⊞</div><span class="badge-new">YENİ</span></div>
+      <div class="card-title">Instagram Grid Bölücü</div>
+      <div class="card-desc">Tek bir görseli 3x3 veya 3x1 parçalara bölün, canlı profil simülasyonunda test edin, ZIP indirin.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/ucretsiz-sosyal-medya-araclari/ucretsiz-instagram-story-hikaye-olusturucu" class="card">
+      <div class="card-top"><div class="card-icon">📸</div><span class="badge-new">YENİ</span></div>
+      <div class="card-title">Instagram Story Oluşturucu</div>
+      <div class="card-desc">Yüksek çözünürlüklü ve gerçekçi Instagram hikaye ekranları tasarlayın.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/ucretsiz-sosyal-medya-araclari/instagram-filtre-araci" class="card">
+      <div class="card-top"><div class="card-icon">🎨</div></div>
+      <div class="card-title">Instagram Filtreleri</div>
+      <div class="card-desc">Fotoğraflarınıza tarayıcı üzerinden ücretsiz Instagram filtreleri uygulayın.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/ucretsiz-sosyal-medya-araclari/instagram-post-olusturucu" class="card">
+      <div class="card-top"><div class="card-icon">📱</div></div>
+      <div class="card-title">Instagram Post Oluşturucu</div>
+      <div class="card-desc">Şaka amaçlı gerçek görünümlü Instagram gönderileri tasarlayın.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/ucretsiz-sosyal-medya-araclari/instagram-story-olusturucu" class="card">
+      <div class="card-top"><div class="card-icon">🖼️</div></div>
+      <div class="card-title">Story Oluşturucu</div>
+      <div class="card-desc">Gerçekçi Instagram hikayeleri ve şaka amaçlı story ekranları üretin.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/ucretsiz-sosyal-medya-araclari/twitter-post-olusturucu" class="card">
+      <div class="card-top"><div class="card-icon">🐦</div></div>
+      <div class="card-title">Twitter Post (Manuel)</div>
+      <div class="card-desc">Şaka amaçlı veya manuel olarak tweet görselleri oluşturun.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/ucretsiz-sosyal-medya-araclari/profesyonel-twitter-tweet-donusturucu" class="card">
+      <div class="card-top"><div class="card-icon">✨</div></div>
+      <div class="card-title">Tweet Dönüştürücü Pro</div>
+      <div class="card-desc">Gerçek Tweet URL'lerini otomatik olarak şık görsellere çevirin.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+  </div>
+</section>
+
+<!-- SEO ARAÇLARI -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-dot" style="background:#3b82f6;"></div>
+    <span class="section-title">Ücretsiz SEO Araçları</span>
+    <span class="section-count">14 araç</span>
+  </div>
+  <div class="grid">
+
+    <a href="https://gordef.com/ucretsiz-seo-araclari/ucretsiz-meta-title-description-tag-olusturucu-ve-onizleyici" class="card">
+      <div class="card-top"><div class="card-icon">🔤</div></div>
+      <div class="card-title">Meta Title & Description Oluşturucu</div>
+      <div class="card-desc">Google arama sonuçlarında nasıl göründüğünüzü anında önizleyin. SERP simülasyonu.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/ucretsiz-seo-araclari/ucretsiz-robots-txt-dosyasi-olusturucu-araci" class="card">
+      <div class="card-top"><div class="card-icon">🤖</div></div>
+      <div class="card-title">Robots.txt Oluşturucu</div>
+      <div class="card-desc">Siteniz için robots.txt dosyasını saniyeler içinde oluşturun. AI bot engelleme desteği.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/ucretsiz-seo-araclari/blog-sayfasi-seo-analiz-ve-test-araci" class="card">
+      <div class="card-top"><div class="card-icon">📊</div></div>
+      <div class="card-title">Blog SEO Analiz Aracı</div>
+      <div class="card-desc">Blog yazılarınızın SEO performansını analiz edin. 11 farklı kriteri tek tıkla kontrol edin.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/ucretsiz-seo-araclari/noindex-etiketi-dogrulayici-ve-analiz-araci" class="card">
+      <div class="card-top"><div class="card-icon">🚫</div></div>
+      <div class="card-title">Noindex Etiket Doğrulayıcı</div>
+      <div class="card-desc">Sayfanızın Google'da görünüp görünmediğini saniyeler içinde öğrenin.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/ucretsiz-seo-araclari/ucretsiz-xml-sitemap-olusturucu-ve-uretici-araci" class="card">
+      <div class="card-top"><div class="card-icon">🗺️</div></div>
+      <div class="card-title">XML Sitemap Oluşturucu</div>
+      <div class="card-desc">Siteniz için XML sitemap dosyasını oluşturun. URL önceliği ve güncelleme sıklığı belirleyin.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/ucretsiz-seo-araclari/domain-yas-sorgulama-ve-whois-kayit-bilgileri" class="card">
+      <div class="card-top"><div class="card-icon">📅</div></div>
+      <div class="card-title">Domain Yaşı Sorgulama</div>
+      <div class="card-desc">Domain yaşını, kayıt tarihini, son kullanma tarihini ve registrar bilgilerini ücretsiz sorgulayın.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/ucretsiz-seo-araclari/kelime-sayaci-ve-anahtar-kelime-yogunlugu-analizi" class="card">
+      <div class="card-top"><div class="card-icon">📝</div></div>
+      <div class="card-title">Kelime Sayacı & Anahtar Kelime Yoğunluğu</div>
+      <div class="card-desc">Metninizin kelime ve karakter sayısını ölçün, anahtar kelime yoğunluğunu analiz edin.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/ucretsiz-seo-araclari/google-siralama-bulucu-keyword-pozisyon-sorgulama" class="card">
+      <div class="card-top"><div class="card-icon">🔍</div></div>
+      <div class="card-title">Google Sıralama Bulucu</div>
+      <div class="card-desc">Sitenizin Google'da bir anahtar kelime için kaçıncı sırada yer aldığını öğrenin.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/ucretsiz-seo-araclari/sayfa-hizi-pagespeed-insights-analiz-ve-aciklayici" class="card">
+      <div class="card-top"><div class="card-icon">⚡</div></div>
+      <div class="card-title">Sayfa Hızı & PageSpeed Analizi</div>
+      <div class="card-desc">Sitenizin Google PageSpeed Insights skorunu ölçün. Core Web Vitals'ı Türkçe açıklamalarla anlayın.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/ucretsiz-seo-araclari/web-sitesi-mobil-tablet-uyumluluk-test-araci" class="card">
+      <div class="card-top"><div class="card-icon">📱</div></div>
+      <div class="card-title">Mobil & Tablet Uyumluluk Test</div>
+      <div class="card-desc">Sitenizin iPhone, iPad ve masaüstünde nasıl göründüğünü anında test edin.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/ucretsiz-seo-araclari/domain-yenilenme-takipcisi" class="card">
+      <div class="card-top"><div class="card-icon">🔔</div></div>
+      <div class="card-title">Domain Yenilenme Takipçisi</div>
+      <div class="card-desc">Domain bitiş tarihini takip et, süresi dolmadan email ile otomatik hatırlatma al.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/ucretsiz-seo-araclari/anlik-coklu-tld-domain-musaitlik-sorgulayici" class="card">
+      <div class="card-top"><div class="card-icon">🌐</div></div>
+      <div class="card-title">Domain Müsaitlik Sorgulayıcı</div>
+      <div class="card-desc">Marka adınızı yazın, 10 farklı TLD'de domainin boş mu olduğunu anında görün.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/ucretsiz-seo-araclari/akilli-domain-ismi-uretici-marka-fikir-araci" class="card">
+      <div class="card-top"><div class="card-icon">💡</div><span class="badge-new">YENİ</span></div>
+      <div class="card-title">Akıllı Domain İsmi Üretici</div>
+      <div class="card-desc">Tek kelimeden 40+ marka adı varyasyonu üretin. 7 sektör şablonu, anlık .com kontrolü.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+    <a href="https://gordef.com/ucretsiz-seo-araclari/json-ld-schema-olusturucu-ve-arama-sonucu-simulasyonu" class="card">
+      <div class="card-top"><div class="card-icon">🏷️</div><span class="badge-new">YENİ</span></div>
+      <div class="card-title">JSON-LD Schema Oluşturucu</div>
+      <div class="card-desc">Google uyumlu şemalar oluşturun, canlı SERP zengin sonuç önizlemesini görün.</div>
+      <div class="card-arrow">Aracı Kullan →</div>
+    </a>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Tüm araçlar <a href="https://gordef.com" target="_blank" rel="noopener">gordef.com</a>'da ücretsiz kullanılabilir.</p>
+  <p style="margin-top:8px;">Shopify, SEO ve sosyal medya için Türkiye'nin araç platformu.</p>
+</footer>
+
+</body>
+</html>
